@@ -83,7 +83,7 @@
 .transportista-viaje {
   font-size: 14px;
   color: #eceef2;
-  font-family: "Courier New", monospace;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 .estrellas {
@@ -217,3 +217,5 @@
     font-size: 28px;
   }
 }
+
+ .estrella{border:0;background:transparent;line-height:1.15;padding:2px 3px}.estrella:focus-visible{outline:2px solid #ffd766;border-radius:5px}.comentario-label,.recomendacion-pregunta,.calificacion-nota{color:#fff}.calificacion-contenido>.estado-integracion{width:100%}.btn-enviar{background:#ffd766;color:#3f4645}.btn-enviar:disabled{opacity:.6;cursor:not-allowed}.transportista-viaje{line-height:1.5;overflow-wrap:anywhere}.estrella:not(.activa){color:#b7bdb9}

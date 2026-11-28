@@ -25,7 +25,7 @@ import {PerfilTransportistaComponente} from './componentes/perfil-transportista-
 import {PreciosProductorComponente} from './componentes/precios-productor-componente/precios-productor-componente';
 import {PreciosProductor2Componente} from './componentes/precios-productor2-componente/precios-productor2-componente';
 import {PublicarCargaProductorComponente} from './componentes/publicar-carga-productor-componente/publicar-carga-productor-componente';
-import {QrTransportistaComponente} from './componentes/qr-transportista-componente/qr-transportista-componente';
+import {EntregaTransportistaComponente} from './componentes/entrega-transportista-componente/entrega-transportista-componente';
 import {ReportesAdminComponente} from './componentes/reportes-admin-componente/reportes-admin-componente';
 import {RetornoTransportistaComponente} from './componentes/retorno-transportista-componente/retorno-transportista-componente';
 import {SeguimientoViajeComponente} from './componentes/seguimiento-viaje-componente/seguimiento-viaje-componente';
@@ -70,7 +70,7 @@ export const routes: Routes = [
   { path: 'precios-productor', canActivate: [authGuard], data: {rol:'productor'}, component: PreciosProductorComponente },
   { path: 'precios-productor2', redirectTo:'precios-productor', pathMatch:'full' },
   { path: 'publicar-carga-productor', canActivate: [authGuard], data: {rol:'productor'}, component: PublicarCargaProductorComponente },
-  { path: 'qr-transportista', canActivate: [authGuard], data: {rol:'transportista'}, component: QrTransportistaComponente },
+  { path: 'entrega-transportista', canActivate: [authGuard], data: {rol:'transportista'}, component: EntregaTransportistaComponente },
   { path: 'reportes-admin', canActivate: [authGuard], data: {rol:'administrador'}, component: ReportesAdminComponente },
   // HU-14: Cargas de retorno (transportista)
   { path: 'retorno-transportista', canActivate: [authGuard], data: {rol:'transportista'}, component: RetornoTransportistaComponente },

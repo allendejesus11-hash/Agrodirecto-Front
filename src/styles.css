@@ -15,3 +15,14 @@ html {
 .estado-integracion.exito { color: #1b6a35; }
 .estado-integracion.aviso { color: #5a5936; }
 .estado-integracion.selector { border: 1px solid #7b977f; border-radius: 7px; padding: 8px; background: #fff; color: #234a32; max-width: 100%; }
+
+/* Tipografía común de las pantallas originales, también en controles nativos. */
+html, body { font-family: "Poppins", Arial, sans-serif; }
+button, input, select, textarea { font-family: inherit; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+.estado-integracion { padding: 12px 16px; border-radius: 12px; overflow-wrap: anywhere; font-family: inherit; }
+.estado-integracion.error { background: #fff0ed; color: #87261d; border: 1px solid #e9aaa0; }
+.estado-integracion.exito { background: #e7f1df; color: #23541c; border: 1px solid #b2c9a3; }
+.estado-integracion.aviso { background: #fff4d6; color: #59451b; border: 1px solid #e6cf88; }
+.estado-integracion.selector { background: #eceef2; border: 1px solid #c0cbbd; border-radius: 12px; color: #3f4645; min-height: 42px; }
+

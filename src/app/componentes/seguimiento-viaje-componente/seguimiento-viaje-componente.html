@@ -193,45 +193,12 @@
             </div>
           </details>
 
-          <a mat-stroked-button class="btn-secundario" routerLink="/qr-transportista" [queryParams]="{ idLote: loteActivo()!.idLote }">Confirmar entrega</a>
+          <a mat-stroked-button class="btn-secundario" routerLink="/entrega-transportista" [queryParams]="{ idLote: loteActivo()!.idLote }">Confirmar entrega</a>
           <button mat-stroked-button class="btn-retraso" (click)="mostrarRetraso.set(true)">⚠️ Reportar retraso</button>
         </div>
       }
     </section>
   </main>
-
-  @if (mostrarChat()) {
-    <div class="chat-overlay" (click)="cerrarChat()">
-      <div class="chat-panel" (click)="$event.stopPropagation()">
-        <div class="chat-header">
-          <h3 class="chat-titulo">Chat del viaje</h3>
-          <button mat-icon-button (click)="cerrarChat()">✕</button>
-        </div>
-
-        <div class="chat-mensajes">
-          @if (mensajes().length === 0) {
-            <p class="chat-sin-mensajes">Aún no hay mensajes. Sé el primero en escribir.</p>
-          }
-          @for (m of mensajes(); track m.idMensaje) {
-            <div class="burbuja" [ngClass]="m.emisor.idUsuario === idMiUsuario ? 'burbuja-propia' : 'burbuja-otro'">
-              <p class="burbuja-nombre">{{ m.emisor.nombreCompleto }}</p>
-              <p class="burbuja-texto">{{ m.contenido }}</p>
-              <p class="burbuja-hora">{{ m.fechaEnvio | date:'HH:mm' }}</p>
-            </div>
-          }
-        </div>
-
-        <div class="chat-input-fila">
-          <mat-form-field appearance="outline" class="chat-input">
-            <input matInput [formControl]="controlMensaje" placeholder="Escribe un mensaje…" (keyup.enter)="enviarMensaje()" />
-          </mat-form-field>
-          <button mat-flat-button class="btn-enviar" (click)="enviarMensaje()" [disabled]="enviandoMensaje() || controlMensaje.invalid">
-            @if (enviandoMensaje()) { <mat-spinner diameter="20"></mat-spinner> } @else { Enviar }
-          </button>
-        </div>
-      </div>
-    </div>
-  }
 
   @if (mostrarRetraso()) {
     <div class="overlay" (click)="mostrarRetraso.set(false)">

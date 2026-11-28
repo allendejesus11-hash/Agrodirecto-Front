@@ -28,7 +28,7 @@
         <span class="lote-etiqueta" [class.entregado]="lote.estadoLote==='entregado'" [class.en-ruta]="lote.estadoLote!=='entregado'">{{lote.estadoLote}}</span>
       </a>
       @if(lote.estadoLote==='confirmado'){<button type="button" class="viaje-accion" (click)="iniciar(lote)" [disabled]="iniciando()">Iniciar viaje</button>}
-      @if(['en_transito','con_retraso'].includes(lote.estadoLote)){<a class="viaje-accion" routerLink="/seguimiento-viaje-transportista">Seguimiento</a>}
+      @if(['en_transito','con_retraso'].includes(lote.estadoLote)){<a class="viaje-accion" routerLink="/seguimiento-viaje-transportista" [queryParams]="{idLote:lote.idLote}">Seguimiento</a><a class="viaje-accion" routerLink="/entrega-transportista" [queryParams]="{idLote:lote.idLote}">Confirmar entrega</a>}
       <hr class="lote-separador" />
     } @empty { <p>No tienes envíos en este filtro.</p> }
   </section>

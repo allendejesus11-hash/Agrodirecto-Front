@@ -32,6 +32,11 @@
       </div>
 
       <div class="campo-registro">
+        <label for="contrasena">Contraseña:</label>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="agro-material-field"><input matInput type="password" id="contrasena" formControlName="contrasena" autocomplete="new-password" minlength="6" maxlength="72" required /></mat-form-field>
+        <p class="campo-error" [class.visible]="!!error() && form.controls.contrasena.value.length < 6">La contraseña debe tener al menos 6 caracteres</p>
+      </div>
+      <div class="campo-registro">
         <label for="placa">Placa:</label>
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="agro-material-field"><input matInput type="text" id="placa" name="placa" formControlName="placa" /></mat-form-field>
       </div>

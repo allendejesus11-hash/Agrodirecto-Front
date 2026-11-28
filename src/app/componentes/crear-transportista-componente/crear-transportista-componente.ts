@@ -22,7 +22,7 @@ export class CrearTransportistaComponente implements OnInit {
  cargar(): void {}
 form=this.fb.nonNullable.group({nombreCompleto:'',correo:'',contrasena:'',ruc:'',placa:'',capacidadKg:0,licencia:''});
  registrar() { const {capacidadKg,...campos}=this.form.getRawValue();const d={...campos,capacidadToneladas:capacidadKg/1000};this.error.set('');
-  if (!d.nombreCompleto.trim() || !/^[0-9]{11}$/.test(d.ruc) || !d.correo.includes('@') || d.contrasena.length<6 || !d.placa.trim() || d.capacidadToneladas<=0 || !d.licencia.trim()) {this.error.set('Completa todos los campos. El RUC necesita 11 dígitos y contraseña al menos 6 caracteres.');return;}
+  if (!d.nombreCompleto.trim() || !/^[0-9]{11}$/.test(d.ruc) || !d.correo.includes('@') || (d.contrasena.length<6 || new TextEncoder().encode(d.contrasena).length>72) || !d.placa.trim() || d.capacidadToneladas<=0 || !d.licencia.trim()) {this.error.set('Completa todos los campos. El RUC necesita 11 dígitos y contraseña al menos 6 caracteres.');return;}
   this.cargando.set(true);this.api.registrarTransportista(d).subscribe({next:r=>{this.cargando.set(false);this.mensaje.set('Registro recibido: '+r.estadoCuenta+'.');this.form.reset();},error:e=>{this.cargando.set(false);this.error.set(mensajeError(e));}});
  }
 

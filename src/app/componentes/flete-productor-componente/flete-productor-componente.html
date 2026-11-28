@@ -21,6 +21,9 @@
     <p class="ruta-detalle">Agrupado con {{(seleccionado()?.cargas || []).length}} cargas · {{seleccionado()?.origen || "Origen pendiente"}}</p>
   </div>
 
+  @if(codigoEntrega()) {
+    <section class="tarjeta-codigo"><h3>Código de entrega</h3><p>Comparte este código con el transportista únicamente cuando se haya realizado la entrega. Todos los productores de este lote tienen el mismo código.</p><strong>{{codigoEntrega()}}</strong></section>
+  } @else if(errorCodigo()) {<p class="estado-integracion error" role="alert">{{errorCodigo()}}</p>}
   <!-- productores en el lote -->
   <section class="seccion-productores">
     <h2 class="productores-titulo">Productores en el lote</h2>

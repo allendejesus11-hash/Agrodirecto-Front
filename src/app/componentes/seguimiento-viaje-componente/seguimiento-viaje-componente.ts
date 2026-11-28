@@ -8,7 +8,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { AgroApiServicio } from '../../servicios/agro-api-servicio';
 import { SesionServicio } from '../../servicios/sesion-servicio';
-import type { SeguimientoLote, MensajeChat, Lote, SolicitudChat } from '../../modelos/agro-modelos';
+import type { SeguimientoLote, Lote } from '../../modelos/agro-modelos';
 import { interval, Subscription, startWith, switchMap, catchError, EMPTY, firstValueFrom } from 'rxjs';
 
 import { cargarLeaflet, agregarMapaBase, punto, consultarRuta, fechaPeru, enlaceMapa } from '../../servicios/mapas-servicio';
@@ -36,7 +36,6 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
 
   private watchId?: number;
-  private chatSubscription?: Subscription;
   private pollingSubscription?: Subscription;
   private versionVista = 0;
   private versionMapa = 0;
@@ -81,28 +80,21 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
   lotes = signal<Lote[]>([]);
   loteActivo = signal<Lote | null>(null);
   seguimiento = signal<SeguimientoLote | null>(null);
-  mensajes = signal<MensajeChat[]>([]);
-  solicitudChat = signal<SolicitudChat | null>(null);
-  idSolicitud = signal<number | null>(null);
 
-  mostrarChat = signal(false);
   mostrarRetraso = signal(false);
-  enviandoMensaje = signal(false);
   reportandoRetraso = signal(false);
 
-  controlMensaje = new FormControl('', [Validators.required, Validators.maxLength(500)]);
   controlRetraso = new FormControl('', [Validators.required, Validators.minLength(5), Validators.maxLength(250)]);
 
   get esTransportista() { return this.sesion.rol === 'transportista'; }
   get esProductor() { return this.sesion.rol === 'productor'; }
-  get idMiUsuario() { return this.sesion.idUsuario; }
 
   ngOnInit(): void {
     const id = this.sesion.idUsuario!;
     const rol = this.sesion.rol;
     if (rol === 'transportista') {
       this.api.listarLotesTransportista(id, 'activos').subscribe({
-        next: (l) => { this.lotes.set(l); this.cargando.set(false); },
+        next: (l) => { this.lotes.set(l); this.cargando.set(false); const seleccionado=l.find(x=>x.idLote===Number(this.route.snapshot.queryParamMap.get("idLote"))); if(seleccionado)this.verSeguimiento(seleccionado); },
         error: () => { this.error.set('No se pudieron cargar los lotes.'); this.cargando.set(false); }
       });
     } else {
@@ -119,7 +111,7 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
     this.error.set(''); this.mensaje.set(''); this.mapaError.set('');
     this.controlLatitud.reset(); this.controlLongitud.reset(); this.controlEta.reset();
     this.etaManual.set(false);
-    this.loteActivo.set(lote); this.seguimiento.set(null); this.mensajes.set([]);
+    this.loteActivo.set(lote); this.seguimiento.set(null);
     this.usarPuntosPersistidos(lote);
     void this.actualizarMapaYResumen();
 
@@ -160,35 +152,6 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
     this.controlLatOrigen.setValue(a?.lat ?? null); this.controlLonOrigen.setValue(a?.lon ?? null);
     this.controlLatDestino.setValue(b?.lat ?? null); this.controlLonDestino.setValue(b?.lon ?? null);
   }
-  abrirChat(): void {
-    const id = this.idSolicitud();
-    if (id === null) { this.error.set('No hay chat habilitado para este lote.'); return; }
-    this.mostrarChat.set(true);
-    this.chatSubscription?.unsubscribe();
-    this.chatSubscription = interval(5000)
-      .pipe(startWith(0), switchMap(() => this.api.mensajesChat(id).pipe(catchError(() => { this.error.set('No se pudo consultar el chat.'); return EMPTY; }))))
-      .subscribe(m => { if (this.idSolicitud() === id) this.mensajes.set(m); });
-  }
-
-  enviarMensaje(): void {
-    const id = this.idSolicitud();
-    const texto = this.controlMensaje.value?.trim();
-    if (!texto || id === null || this.controlMensaje.invalid || this.enviandoMensaje()) return;
-
-    this.enviandoMensaje.set(true);
-    this.api.enviarMensaje(id, texto).subscribe({
-      next: (m) => {
-        this.mensajes.update(ms => ms.some(x => x.idMensaje === m.idMensaje) ? ms : [...ms, m]);
-        this.controlMensaje.reset();
-        this.enviandoMensaje.set(false);
-      },
-      error: () => {
-        this.error.set('No se pudo enviar el mensaje.');
-        this.enviandoMensaje.set(false);
-      }
-    });
-  }
-
   reportarRetraso(): void {
     const motivo = this.controlRetraso.value?.trim();
     const lote = this.loteActivo();
@@ -213,10 +176,7 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
     });
   }
 
-  cerrarChat(): void {
-    this.mostrarChat.set(false);
-    this.chatSubscription?.unsubscribe();
-  }
+
 
   async registrarUbicacionManual(): Promise<void> {
     const p = punto(this.controlLatitud.value, this.controlLongitud.value);
@@ -267,12 +227,12 @@ export class SeguimientoViajeComponente implements OnInit, OnDestroy {
   }
   private limpiarVista():void {
     this.versionVista++; this.versionMapa++; this.versionDibujo++;
-    this.detenerGPS(); this.cerrarChat(); this.pollingSubscription?.unsubscribe();
-    this.idSolicitud.set(null); this.solicitudChat.set(null);
+    this.detenerGPS(); this.pollingSubscription?.unsubscribe();
+
     this.mapa?.remove(); this.mapa=undefined; this.capasMapa=undefined;
     this.origenPunto=null; this.destinoPunto=null;
     this.claveMapa=''; this.claveEncuadre=''; this.modoPunto.set(null);
-    this.puntosConfirmados.set(false); this.reportandoRetraso.set(false); this.mostrarRetraso.set(false); this.enviandoMensaje.set(false); this.guardandoUbicacion.set(false); this.guardandoPuntos.set(false); this.buscandoPuntos.set(false); this.cargandoRuta.set(false);
+    this.puntosConfirmados.set(false); this.reportandoRetraso.set(false); this.mostrarRetraso.set(false); this.guardandoUbicacion.set(false); this.guardandoPuntos.set(false); this.buscandoPuntos.set(false); this.cargandoRuta.set(false);
     this.rellenarPuntos(null,null);
     this.resumenRuta.set({distanciaKm:null,duracionMin:null,etaAuto:null,observacion:'Cargando la información del viaje…'});
   }

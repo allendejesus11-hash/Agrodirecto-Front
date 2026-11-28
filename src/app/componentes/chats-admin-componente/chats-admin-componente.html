@@ -14,6 +14,7 @@
   </p>
 
   <section id="lista-chats">
+    @if(cargando()){<p class="estado-integracion aviso">Consultando solicitudes...</p>}
         @for (chat of chats(); track chat.idSolicitud) {
           <div class="tarjeta-chat">
             <div class="chat-personas">
@@ -28,7 +29,7 @@
               class="agro-material-button btn-chat-estado"
               [class.pendiente]="chat.estadoSolicitud === 'pendiente'"
               [class.aprobado]="chat.estadoSolicitud === 'aprobado'"
-              [disabled]="chat.estadoSolicitud!=='pendiente'" (click)="aprobar(chat)"
+              [disabled]="chat.estadoSolicitud!=='pendiente'||aprobando()!==null" (click)="aprobar(chat)"
             >
               {{ chat.estadoSolicitud === 'aprobado' ? 'Chat habilitado' : chat.estadoSolicitud==='rechazado'?'Rechazado':'Aprobar chat' }}
             </button>
@@ -36,7 +37,7 @@
           @if (!$last) {
             <hr class="usuario-separador" />
           }
-        }
+        } @empty { @if(!cargando()){<p class="estado-integracion aviso">No hay solicitudes de chat registradas.</p>} }
       </section>
 </main>
 

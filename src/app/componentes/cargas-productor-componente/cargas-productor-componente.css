@@ -74,7 +74,7 @@
 .carga-info p {
   font-size: 14px;
   color: #eceef2;
-  font-family: "Courier New", monospace;
+  font-family: "Poppins", Arial, sans-serif;
   padding: 2px 0;
 }
 
@@ -125,7 +125,7 @@
 .firma-titulo {
   font-size: 15px;
   color: #eceef2;
-  font-family: "Courier New", monospace;
+  font-family: "Poppins", Arial, sans-serif;
 }
 
 .firma-area {

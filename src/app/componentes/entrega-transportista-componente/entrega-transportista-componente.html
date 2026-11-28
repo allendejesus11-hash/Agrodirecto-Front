@@ -1,0 +1,21 @@
+<header class="entrega-encabezado">
+  <a routerLink="/rutas-transportista" class="flecha-volver"><img src="assets/images/flecha_retroceso2.png" alt="Volver" /></a>
+  <h1 class="entrega-titulo">Validación de entrega</h1>
+</header>
+<main class="entrega-contenido">
+  <h2 class="entrega-subtitulo">Confirmar entrega</h2>
+  @if (error()) { <p class="estado-integracion error" role="alert">{{error()}}</p> }
+  @if (mensaje()) { <p class="estado-integracion exito" role="status">{{mensaje()}}</p> }
+  @if (cargando()) { <p>Cargando viajes…</p> }
+  @if (!cargando() && lotes().length === 0) { <p>No hay lotes activos para confirmar.</p> }
+  @if (lotes().length) {
+    <label>Lote activo <select [disabled]="enviando()" class="estado-integracion selector" [ngModel]="seleccionado()?.idLote ?? 0" (ngModelChange)="seleccionar(+$event)"><option [ngValue]="0">Selecciona un lote</option>@for(l of lotes(); track l.idLote){<option [ngValue]="l.idLote">{{l.codigoLote}}</option>}</select></label>
+  }
+  @if (seleccionado(); as l) {
+    <div class="tarjeta-lote"><div class="lote-encabezado"><img src="assets/images/caja2.png" class="lote-icono"/><h3 class="lote-nombre">{{l.codigoLote}}</h3></div>
+      <p class="lote-detalle">{{peso(l) | number:'1.0-2'}} kg · {{l.origen}}</p><p class="lote-detalle">Destino: {{l.destino}}</p></div>
+    <section class="seccion-entrega"><h3 class="entrega-instruccion">Código de validación</h3><p class="entrega-leyenda">Solicita al productor su código de entrega de 16 caracteres. No es el número del lote.</p>
+      <input [(ngModel)]="codigo" [readOnly]="enviando()" class="codigo-input" placeholder="Código de entrega" maxlength="16" autocomplete="off" aria-label="Código de validación" (keyup.enter)="confirmar()" />
+    </section><hr class="entrega-separador"/><div class="entrega-acciones"><button mat-button class="agro-material-button btn-entrega confirmar" (click)="confirmar()" [disabled]="enviando() || codigo.trim().length!==16">Confirmar entrega</button></div>
+  }
+</main>

@@ -12,7 +12,7 @@
 }
 
 /* ===== ENCABEZADO ===== */
-.qr-encabezado {
+.entrega-encabezado {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -32,14 +32,14 @@
   object-fit: contain;
 }
 
-.qr-titulo {
+.entrega-titulo {
   font-size: 20px;
   font-weight: 700;
   color: #ffffff;
 }
 
 /* ===== CONTENIDO PRINCIPAL ===== */
-.qr-contenido {
+.entrega-contenido {
   max-width: 900px;
   margin: 0 auto;
   padding: 30px 5% 60px 5%;
@@ -49,7 +49,7 @@
   gap: 24px;
 }
 
-.qr-subtitulo {
+.entrega-subtitulo {
   font-size: 20px;
   font-weight: 700;
   color: #ffffff;
@@ -87,12 +87,12 @@
 .lote-detalle {
   font-size: 13px;
   color: #eceef2;
-  font-family: "Courier New", monospace;
+  font-family: "Poppins", Arial, sans-serif;
   margin-top: 4px;
 }
 
-/* ===== SECCION QR ===== */
-.seccion-qr {
+/* ===== SECCION ENTREGA ===== */
+.seccion-entrega {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -100,42 +100,36 @@
   gap: 16px;
 }
 
-.qr-instruccion {
+.entrega-instruccion {
   font-size: 18px;
   font-weight: 700;
   color: #ffffff;
   text-align: center;
 }
 
-.qr-imagen-contenedor img {
-  width: 220px;
-  height: 220px;
-  object-fit: contain;
-}
-
-.qr-leyenda {
+.entrega-leyenda {
   font-size: 13px;
   color: #eceef2;
-  font-family: "Courier New", monospace;
+  font-family: "Poppins", Arial, sans-serif;
   text-align: center;
 }
 
 /* ===== SEPARADOR ===== */
-.qr-separador {
+.entrega-separador {
   width: 100%;
   border: none;
   border-top: 1px solid #3f4645;
 }
 
 /* ===== ACCIONES ===== */
-.qr-acciones {
+.entrega-acciones {
   width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.btn-qr, .btn-qr:is(.agro-material-button) {
+.btn-entrega, .btn-entrega:is(.agro-material-button) {
   background-color: #ffd766;
   color: #3f4645;
   border: none;
@@ -150,20 +144,17 @@
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
-  .qr-encabezado {
+  .entrega-encabezado {
     padding: 24px 4%;
   }
 
-  .qr-titulo {
+  .entrega-titulo {
     font-size: 17px;
   }
 
-  .qr-contenido {
+  .entrega-contenido {
     padding: 20px 4% 40px 4%;
   }
-
-  .qr-imagen-contenedor img {
-    width: 180px;
-    height: 180px;
-  }
 }
+
+ .entrega-contenido > label{color:#fff;width:100%;font-weight:600;display:flex;flex-direction:column;gap:8px}.entrega-contenido > p:not(.estado-integracion){color:#fff}.entrega-contenido .estado-integracion{width:100%}.seccion-entrega{background:#3f4645;border-radius:16px;padding:24px}.entrega-leyenda{font-size:14px;line-height:1.6}.codigo-input{width:100%;max-width:420px;min-height:52px;background:#eceef2;color:#3f4645;border:1px solid #c0cbbd;border-radius:14px;padding:14px 18px;font:600 16px "Poppins",Arial,sans-serif;text-align:center;letter-spacing:1px;text-transform:uppercase}.codigo-input:focus{outline:3px solid #ffd766}.btn-entrega:disabled{opacity:.6;cursor:not-allowed}

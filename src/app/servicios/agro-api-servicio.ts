@@ -28,7 +28,8 @@ export class AgroApiServicio {
   confirmarFlete(id: number): Observable<Lote> {return this.httpClient.patch<Lote>(`${this.url}/lotes/${id}/confirmar-flete`,{});}
   iniciarViaje(id: number): Observable<Lote> {return this.httpClient.patch<Lote>(`${this.url}/lotes/${id}/iniciar`,{});}
   lotesAdmin(): Observable<Lote[]> {return this.httpClient.get<Lote[]>(`${this.url}/lotes/admin`);}
-  solicitarChats(id: number): Observable<SolicitudChat[]> {return this.httpClient.post<SolicitudChat[]>(`${this.url}/chats/solicitudes/lote/${id}`,{});}
+  solicitarChats(id: number, idProductor: number): Observable<SolicitudChat[]> {return this.httpClient.post<SolicitudChat[]>(`${this.url}/chats/solicitudes/lote/${id}`,{}, {params:{idProductor}});}
+  codigoEntrega(id: number): Observable<{codigoEntrega:string}> {return this.httpClient.get<{codigoEntrega:string}>(`${this.url}/lotes/${id}/codigo-entrega`);}
   historialPrecios(): Observable<PrecioMercado[]> {return this.httpClient.get<PrecioMercado[]>(`${this.url}/precios-mercado/historial`);}
   importarPrecios(filas: {idCultivo:number;fecha:string;precioPorKg:number;fuente:string}[]): Observable<{importados:number}> {return this.httpClient.post<{importados:number}>(`${this.url}/precios-mercado/importar`,filas);}
   listarCultivos(): Observable<Cultivo[]> { return this.httpClient.get<Cultivo[]>(`${this.url}/cultivos`); }

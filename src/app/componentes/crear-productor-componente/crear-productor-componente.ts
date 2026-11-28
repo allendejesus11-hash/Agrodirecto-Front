@@ -22,7 +22,7 @@ export class CrearProductorComponente implements OnInit {
  cargar(): void {}
 form=this.fb.nonNullable.group({nombreCompleto:'',dni:'',correo:'',distrito:'',contrasena:''});
  registrar() { const d=this.form.getRawValue();this.error.set('');
-  if (!d.nombreCompleto.trim() || !/^[0-9]{8}$/.test(d.dni) || !d.correo.includes('@') || !d.distrito.trim() || d.contrasena.length<6) {this.error.set('Revisa nombre, DNI de 8 dígitos, correo, distrito y contraseña (mínimo 6 caracteres).');return;}
+  if (!d.nombreCompleto.trim() || !/^[0-9]{8}$/.test(d.dni) || !d.correo.includes('@') || !d.distrito.trim() || (d.contrasena.length<6 || new TextEncoder().encode(d.contrasena).length>72)) {this.error.set('Revisa nombre, DNI de 8 dígitos, correo, distrito y contraseña (mínimo 6 caracteres).');return;}
   this.cargando.set(true); this.api.registrarProductor(d).subscribe({next:r=>{this.cargando.set(false);this.mensaje.set('Cuenta creada en estado '+r.estadoCuenta+'. Inicia sesión cuando sea verificada.');this.form.reset();},error:e=>{this.cargando.set(false);this.error.set(mensajeError(e));}});
  }
 
