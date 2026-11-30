@@ -1,9 +1,12 @@
 <!-- encabezado -->
-<header class="perfil-encabezado">
+<header class="perfil-encabezado" [class.perfil-publico]="esProductor">
+  @if (esProductor) {
+    <a routerLink="/flete-productor" [queryParams]="{idLote: rutaLote()}" class="agro-volver-header" aria-label="Volver a consolidación"><img src="assets/images/flecha_retroceso2.png" alt="" /></a>
+  }
   <h1 class="perfil-titulo">Perfil transportista</h1>
-  <a [routerLink]="esProductor?'/flete-productor':'/perfil-transportista2'" class="btn-menu">
-    <img src="assets/images/barras_menu.png" />
-  </a>
+  @if (!esProductor) {
+    <a routerLink="/gastos-viaje-transportista" class="agro-acceso-header">Gastos de viaje <span aria-hidden="true">›</span></a>
+  }
 </header>
 
 <main class="perfil-contenido">

@@ -124,45 +124,6 @@
   border-top: 1px solid #ffffff;
 }
 
-/* ===== SOPORTE ===== */
-.seccion-soporte {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-}
-
-.soporte-titulo {
-  font-size: 24px;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.soporte-botones {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.btn-soporte, .btn-soporte:is(.agro-material-button) {
-  background-color: #ffd766;
-  color: #3f4645;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 30px;
-  border-radius: 30px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.soporte-icono {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .notif-encabezado {

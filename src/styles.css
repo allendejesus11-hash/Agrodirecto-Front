@@ -26,3 +26,12 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .estado-integracion.aviso { background: #fff4d6; color: #59451b; border: 1px solid #e6cf88; }
 .estado-integracion.selector { background: #eceef2; border: 1px solid #c0cbbd; border-radius: 12px; color: #3f4645; min-height: 42px; }
 
+
+/* Accesos directos y regreso: no simulan menús desplegables. */
+.agro-acceso-header, .agro-enlace-accion { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #eceef2; color: #234c10; border: 1px solid #c0cbbd; border-radius: 14px; padding: 10px 16px; font-weight: 700; font-size: 14px; text-decoration: none; text-align: center; }
+.agro-acceso-header:hover, .agro-enlace-accion:hover { background: #ffd766; }
+.agro-enlace-accion { align-self: flex-start; max-width: 100%; overflow-wrap: anywhere; }
+.agro-volver-header { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; height: 42px; background: rgba(255,255,255,.12); border: 0; border-radius: 12px; cursor: pointer; text-decoration: none; padding: 8px; }
+.agro-volver-header img { width: 26px; height: 26px; object-fit: contain; }
+.agro-volver-header:hover { background: rgba(255,255,255,.22); }
+.agro-acceso-header:focus-visible, .agro-enlace-accion:focus-visible, .agro-volver-header:focus-visible { outline: 2px solid #ffd766; outline-offset: 3px; }

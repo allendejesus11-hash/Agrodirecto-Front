@@ -12,19 +12,9 @@
 }
 
 /* ===== ENCABEZADO ===== */
-.btn-cerrar-sesion, .btn-cerrar-sesion:is(.agro-material-button) {
-  display: inline-flex;
-  align-items: center;
-  background: none;
-  border: none;
-  color: red;
-  font-size: 15px;
-  font-weight: 700;
-  font-family: "Poppins", Arial, sans-serif;
-  text-decoration: underline;
-  cursor: pointer;
-  white-space: nowrap;
-}
+.btn-cerrar-sesion { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: #3f4645; color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 24px; padding: 10px 16px; font: 700 14px "Poppins", Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.btn-cerrar-sesion:hover { background: #2c3130; }
+.btn-cerrar-sesion:focus-visible { outline: 2px solid #ffd766; outline-offset: 3px; }
 
 .aviso-toast {
   display: none;
@@ -395,3 +385,5 @@
 }
 
 .capacidad-real{width:110px;height:110px;border-radius:50%;display:grid;place-items:center}.capacidad-real span{background:#3f4645;color:white;border-radius:50%;width:76px;height:76px;display:grid;place-items:center;font-size:23px;font-weight:700}.acceso-chat{display:block;background:#3f4645;color:white;text-align:center;padding:14px;border-radius:12px;text-decoration:none;margin:14px 0;font-weight:600}
+
+@media (max-width: 600px) { .dashboard-encabezado { flex-wrap: wrap; gap: 12px; } }

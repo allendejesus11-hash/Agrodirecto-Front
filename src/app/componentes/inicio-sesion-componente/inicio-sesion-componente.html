@@ -22,9 +22,9 @@
       <div class="campo-login">
         <label for="contrasena">Contraseña:</label>
         <mat-form-field appearance="outline" subscriptSizing="dynamic" class="agro-material-field"><input matInput type="password" autocomplete="current-password" required id="contrasena" name="contrasena" formControlName="contrasena" /></mat-form-field>
-        <p class="campo-error" [class.visible]="!!error()">
-          {{ error() || "¡Credenciales incorrectas! Ingrese una válida" }}
-        </p>
+      </div>
+      <div class="login-error-espacio" aria-live="polite">
+        @if (error()) { <p class="campo-error" role="alert">{{ error() }}</p> }
       </div>
 
       <div class="login-acciones">

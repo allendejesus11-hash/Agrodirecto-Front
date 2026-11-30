@@ -35,7 +35,7 @@ tipoUsuario=signal('productor');
    if (r.estadoCuenta==='bloqueado') {this.error.set('Tu cuenta está bloqueada.');return;}
    this.sesion.guardarSesion(r);
    this.router.navigateByUrl(rol==='administrador'?'/inicio-admin':rol==='transportista'?'/inicio-transportista':'/inicio-productor');
-  },error:e=>{this.cargando.set(false);this.error.set(mensajeError(e));}});
+  },error:e=>{this.cargando.set(false);this.error.set(e.status === 401 || e.status === 403 ? "La contraseña y/o usuario son incorrectos" : mensajeError(e));}});
  }
 
 }

@@ -10,10 +10,10 @@
   @if (error()) { <p class="estado-integracion error" role="alert">{{ error() }}</p> }
   @if (mensaje()) { <p class="estado-integracion exito" role="status">{{ mensaje() }}</p> }
 
-  @if(!lotes().length){<div class="tarjeta-ruta"><h2>Sin lote asignado</h2><p>Cuando el administrador consolide tu carga, podrás revisar y confirmar el flete aquí.</p><a routerLink="/cargas-productor" style="color:white">Ver mis cargas</a></div>}@else{
+  @if(!lotes().length){<div class="tarjeta-ruta"><h2>Sin lote asignado</h2><p>Cuando el administrador consolide tu carga, podrás revisar y confirmar el flete aquí.</p><a routerLink="/cargas-productor" class="agro-enlace-accion">Ver mis cargas</a></div>}@else{
   <select class="estado-integracion selector" aria-label="Seleccionar lote" [value]="seleccionado()?.idLote || lotes()[0].idLote" (change)="cambiarLote($event)">@for(l of lotes();track l.idLote){<option [value]="l.idLote">{{l.codigoLote}}</option>}</select>
   <h2 class="consolidacion-subtitulo">Mi carga · {{seleccionado()?.codigoLote || "Sin lote"}}</h2>
-  @if(seleccionado()?.transportista; as transportista){<a routerLink="/perfil-publico-transportista" [queryParams]="{id:transportista.idUsuario}">Ver perfil de {{transportista.nombreCompleto}}</a>}
+  @if(seleccionado()?.transportista; as transportista){<a class="agro-enlace-accion" routerLink="/perfil-publico-transportista" [queryParams]="{id:transportista.idUsuario,idLote:seleccionado()?.idLote}">Ver perfil de {{transportista.nombreCompleto}} <span aria-hidden="true">›</span></a>}
 
   <!-- ruta generada -->
   <div class="tarjeta-ruta">

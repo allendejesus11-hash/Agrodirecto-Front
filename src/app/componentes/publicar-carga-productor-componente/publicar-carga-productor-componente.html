@@ -12,7 +12,7 @@
   <section class="panel-publicacion">
     <div class="panel-cabecera">
       <h2 class="publicar-subtitulo">Nueva publicación</h2>
-      <p class="publicar-descripcion">Completa los datos de la carga y marca el punto de acopio en el mapa.</p>
+      <p class="publicar-descripcion">Completa los datos de la carga y marca los puntos de acopio y entrega en el mapa.</p>
     </div>
 
     <form [formGroup]="form" (ngSubmit)="publicar()" ngNativeValidate>
@@ -80,11 +80,11 @@
         <div class="seleccion-ruta"><button type="button" class="mapa-boton" [class.seleccionado]="modoMapa()==='acopio'" (click)="elegirMapa('acopio')">Marcar acopio</button><button type="button" class="mapa-boton" [class.seleccionado]="modoMapa()==='destino'" (click)="elegirMapa('destino')">Marcar destino</button><button type="button" class="mapa-boton" (click)="buscarDestino()" [disabled]="buscando()">Buscar destino escrito</button></div>
         <div class="campo-mapa-cabecera">
           <label class="campo-label">Mapa de acopio y entrega</label>
-          <span class="coordenadas-chip">{{ coordenadasAcopioTexto() }}</span>
+          <span class="coordenadas-chip">{{ coordenadasPuntoTexto() }}</span>
         </div>
         <div class="acopio-busqueda">
-          <input aria-label="Buscar localidad o dirección" [formControl]="controlBusqueda" placeholder="Buscar punto de acopio" />
-          <button type="button" class="mapa-boton" (click)="buscarAcopio()" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
+          <input aria-label="Buscar localidad o dirección" (keydown.enter)="$event.preventDefault(); buscarPunto()" [formControl]="controlBusqueda" [placeholder]="modoMapa() === 'acopio' ? 'Buscar punto de acopio' : 'Buscar punto de entrega'" />
+          <button type="button" class="mapa-boton" (click)="buscarPunto()" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
         </div>
         <div class="mapa-panel">
           <div id="mapa-acopio" class="mapa-interactivo"></div>
@@ -95,12 +95,14 @@
       </div>
 
       <div class="acopio-manual">
-        <label>Latitud <input type="number" step="any" [formControl]="latAcopio" /></label>
-        <label>Longitud <input type="number" step="any" [formControl]="lonAcopio" /></label>
-        <button type="button" class="mapa-boton" (click)="registrarAcopioManual()">Confirmar punto</button>
+        <label>Latitud <input type="number" step="any" [formControl]="modoMapa() === 'acopio' ? latAcopio : latDestino" /></label>
+        <label>Longitud <input type="number" step="any" [formControl]="modoMapa() === 'acopio' ? lonAcopio : lonDestino" /></label>
+        <button type="button" class="mapa-boton" (click)="confirmarPunto()">{{ modoMapa() === 'acopio' ? 'Confirmar acopio' : 'Confirmar destino' }}</button>
       </div>
-      <p class="campo-label">Destino: {{destinoSeleccionado() ? 'Punto de entrega seleccionado' : 'Pendiente de seleccionar'}}</p>
-      <details class="campo-formulario"><summary>Coordenadas de destino (opcional para seleccionar en mapa)</summary><div class="acopio-manual"><label>Latitud <input type="number" step="any" [formControl]="latDestino" /></label><label>Longitud <input type="number" step="any" [formControl]="lonDestino" /></label><button type="button" class="mapa-boton" (click)="confirmarDestino()">Confirmar destino</button></div></details>
+      <div class="ruta-estados" aria-live="polite">
+        <p>Acopio: {{puntoConfirmado('acopio') ? 'Punto seleccionado' : 'Pendiente de seleccionar'}}</p>
+        <p>Destino: {{puntoConfirmado('destino') ? 'Punto de entrega seleccionado' : 'Pendiente de seleccionar'}}</p>
+      </div>
       @if (errorMapa()) { <p class="mapa-aviso" role="alert">{{errorMapa()}}</p> }
       <mat-checkbox class="campo-urgente agro-material-checkbox"
         [checked]="form.controls.esUrgente.value"

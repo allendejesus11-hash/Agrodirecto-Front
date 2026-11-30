@@ -1,8 +1,8 @@
 <!-- VISTA 1: lista de lotes -->
 @if (!loteActivo()) {
   <header class="gastos-encabezado">
-    <a routerLink="/inicio-transportista" class="btn-menu">
-      <img src="assets/images/barras_menu.png" />
+    <a routerLink="/perfil-transportista" class="agro-volver-header">
+      <img src="assets/images/flecha_retroceso2.png" alt="Volver" />
     </a>
     <h1 class="gastos-titulo-pagina">Gastos de viaje</h1>
   </header>
@@ -44,8 +44,8 @@
 <!-- VISTA 2: gastos del lote -->
 @if (loteActivo()) {
   <header class="gastos-encabezado">
-    <button class="btn-volver" (click)="volver()">
-      <img src="assets/images/barras_menu.png" />
+    <button type="button" class="agro-volver-header" (click)="volver()">
+      <img src="assets/images/flecha_retroceso2.png" alt="Volver" />
     </button>
     <h1 class="gastos-titulo-pagina">{{ loteActivo()!.codigoLote }}</h1>
   </header>

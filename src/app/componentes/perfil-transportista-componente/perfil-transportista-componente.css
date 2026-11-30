@@ -249,3 +249,6 @@
     justify-content: center;
   }
 }
+
+.perfil-encabezado.perfil-publico { justify-content: flex-start; gap: 16px; }
+.perfil-encabezado { flex-wrap: wrap; gap: 12px; }

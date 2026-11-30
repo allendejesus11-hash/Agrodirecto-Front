@@ -363,3 +363,5 @@ form {
 .mapa-interactivo{background:#eceef2;isolation:isolate}
 
 .seleccion-ruta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.seleccion-ruta .seleccionado{background:#38761d;color:white}
+
+.ruta-estados { display: grid; gap: 6px; color: #fff; font-size: .9rem; font-weight: 600; }
