@@ -55,11 +55,13 @@
     <h2 class="logros-titulo">Mis logros</h2>
     <p class="logros-texto">Ahorro acumulado: S/ {{ahorro()?.ahorroTemporada ?? 0 | number:"1.2-2"}}</p>
 
+    @if (ahorro()?.ahorroAnual !== undefined) {
     <div class="barra-progreso">
-      <div class="barra-progreso-relleno"></div>
+      <div class="barra-progreso-relleno" [style.width.%]="progresoAhorroAnual()"></div>
     </div>
 
-    <p class="logros-porcentaje">{{(ahorro()?.ahorroTemporada ?? 0) / 1000 * 100 | number:"1.0-0"}}% del objetivo de S/ 1000</p>
+    <p class="logros-porcentaje">{{progresoAhorroAnual() | number:"1.0-0"}}% del objetivo anual de S/ 1000</p>
+    } @else { <p class="logros-porcentaje">Objetivo anual: S/ 1000</p> }
   </a>
 </main>
 

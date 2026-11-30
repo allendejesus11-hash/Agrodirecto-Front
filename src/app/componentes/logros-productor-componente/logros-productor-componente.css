@@ -92,11 +92,29 @@
 }
 
 .grafico-mensual {
+  box-sizing: border-box;
   width: 100%;
   max-width: 800px;
-  height: auto;
-  display: block;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
   margin: 0 auto;
+  padding: 18px 12px;
+  border-radius: 16px;
+  background: #3f4645;
+  color: #ffffff;
+}
+.grafico-columna { display: flex; flex-direction: column; gap: 8px; text-align: center; min-width: 0; }
+.grafico-valor { font-size: clamp(10px, 1.5vw, 14px); overflow-wrap: anywhere; font-weight: 700; }
+.grafico-pista { height: 140px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #aeb7b3; }
+.grafico-barra { width: 76%; background: #ffd766; border-radius: 8px 8px 0 0; }
+.grafico-mes { font-size: clamp(11px, 1.5vw, 14px); }
+.grafico-aclaracion { color: #ffffff; font-size: 13px; text-align: center; margin-top: 10px; }
+.badge-obtenido.pendiente { background: #3f4645; }
+@media (max-width: 480px) {
+  .grafico-mensual { gap: 5px; padding: 12px 6px; }
+  .grafico-pista { height: 100px; }
+  .logro-item { flex-wrap: wrap; }
 }
 
 .separador {

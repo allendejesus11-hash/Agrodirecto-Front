@@ -37,7 +37,8 @@ export interface LoginRespuesta { token: string; tipo: string; idUsuario: number
   rol: string; estadoCuenta: string; }
 export interface RegistroRespuesta { idUsuario: number; correo: string; estadoCuenta: string; idRol: number; }
 export interface ResumenTransacciones { mes: string; totalTransado: number; comisionAcumulada: number; }
-export interface AhorroProductor { ahorroTemporada: number; ahorroMesActual: number; totalViajes: number; }
+export interface AhorroMensual { mes: string; ahorro: number; }
+export interface AhorroProductor { ahorroTemporada: number; ahorroMesActual: number; totalViajes: number; ahorroAnual?: number; ahorroPorMes?: AhorroMensual[]; }
 export interface ReputacionTransportista { promedioEstrellas: number | null; totalResenas: number; totalViajes?: number;
   comentarios: { productor: string; estrellas: number; comentario: string }[]; }
 export interface SaldoProductor { idProductor: number; saldoDisponible: number; }

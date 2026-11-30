@@ -8,19 +8,20 @@
 
 <main class="logros-contenido">
   @if (error()) { <p class="estado-integracion error" role="alert">{{ error() }}</p> }
-  @if (mensaje()) { <p class="estado-integracion exito" role="status">{{ mensaje() }}</p> }
+  @if (cargando()) { <p class="estado-integracion" role="status">Consultando tus ahorros...</p> }
+  @if (ahorro(); as datos) {
 
   <!-- resumen de ahorro -->
   <section class="seccion-resumen-ahorro">
     <h2 class="resumen-subtitulo">Resumen de ahorro:</h2>
 
     <div class="tarjeta-resumen">
-      <p class="resumen-monto">S/ {{ahorro()?.ahorroTemporada ?? 0 | number:"1.2-2"}}</p>
+      <p class="resumen-monto">S/ {{datos.ahorroTemporada | number:"1.2-2"}}</p>
       <p class="resumen-detalle">Ahorro acumulado</p>
     </div>
 
     <div class="tarjeta-resumen">
-      <p class="resumen-monto">S/ {{ahorro()?.ahorroMesActual ?? 0 | number:"1.2-2"}}</p>
+      <p class="resumen-monto">S/ {{datos.ahorroMesActual | number:"1.2-2"}}</p>
       <p class="resumen-detalle">Este mes</p>
     </div>
   </section>
@@ -28,13 +29,24 @@
   <!-- ahorro por mes -->
   <section class="seccion-grafico">
     <h2 class="grafico-subtitulo">Ahorro por mes:</h2>
-    <img
-      src="assets/images/grafico_logros.png"
-      class="grafico-mensual"
-    />
+    @if (barras().length) {
+      <div class="grafico-mensual" role="group" aria-label="Ahorro mensual estimado de los últimos seis meses">
+        @for (barra of barras(); track barra.mes) {
+          <div class="grafico-columna">
+            <span class="grafico-valor">S/ {{barra.ahorro | number:"1.2-2"}}</span>
+            <div class="grafico-pista">
+              <div class="grafico-barra" [style.height.%]="barra.altura"></div>
+            </div>
+            <span class="grafico-mes">{{barra.etiqueta}}</span>
+          </div>
+        }
+      </div>
+      <p class="grafico-aclaracion">Últimos 6 meses · ahorro estimado de viajes entregados</p>
+    } @else {
+      <p class="estado-integracion aviso">El historial mensual no está disponible. Actualiza el API.</p>
+    }
   </section>
 
-  <p class="estado-integracion aviso">Gráfico ilustrativo del diseño original. La API aún no devuelve una serie de ahorro por mes.</p>
   <div class="separador"></div>
 
   <!-- mis logros -->
@@ -45,29 +57,33 @@
       <div class="logro-item">
         <img src="assets/images/trofeo.png" class="logro-icono" />
         <div class="logro-texto">
-          <p class="logro-nombre">Primer envío consolidado</p>
-          <p class="logro-detalle">Logro desbloqueado-Ene 2025</p>
+          <p class="logro-nombre">Primer envío completado</p>
+          <p class="logro-detalle">{{datos.totalViajes}} viaje(s) completado(s)</p>
         </div>
-        <span class="badge-obtenido">Obtenido</span>
+        <span class="badge-obtenido" [class.pendiente]="datos.totalViajes < 1">{{datos.totalViajes > 0 ? "Obtenido" : "Pendiente"}}</span>
       </div>
 
       <div class="logro-item">
         <img src="assets/images/estrella.png" class="logro-icono" />
         <div class="logro-texto">
           <p class="logro-nombre">Ahorrador del mes</p>
-          <p class="logro-detalle">S/ {{ahorro()?.ahorroMesActual ?? 0 | number:"1.2-2"}} este mes</p>
+          <p class="logro-detalle">S/ {{datos.ahorroMesActual | number:"1.2-2"}} este mes</p>
         </div>
-        <span class="badge-obtenido">Obtenido</span>
+        <span class="badge-obtenido" [class.pendiente]="datos.ahorroMesActual <= 0">{{datos.ahorroMesActual > 0 ? "Obtenido" : "Pendiente"}}</span>
       </div>
 
       <div class="logro-item sin-borde">
         <img src="assets/images/candado.png" class="logro-icono" />
         <div class="logro-texto">
           <p class="logro-nombre">Productor del año</p>
-          <p class="logro-detalle">Requiere S/1,000 de ahorro anual</p>
+          <p class="logro-detalle">Requiere S/1,000 de ahorro anual @if (datos.ahorroAnual !== undefined) { · S/ {{datos.ahorroAnual | number:"1.2-2"}} este año }</p>
         </div>
+        @if (datos.ahorroAnual !== undefined) {
+          <span class="badge-obtenido" [class.pendiente]="datos.ahorroAnual < 1000">{{datos.ahorroAnual >= 1000 ? "Obtenido" : "Pendiente"}}</span>
+        } @else { <span class="badge-obtenido pendiente">No disponible</span> }
       </div>
     </div>
   </section>
+  }
 </main>
 
